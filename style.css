@@ -50,9 +50,11 @@ h1 { margin: 0; font-size: clamp(54px, 8.5vw, 126px); line-height: .94; font-wei
 .reference-block p { margin: 0; font-size: 13px; line-height: 1.9; word-break: keep-all; }
 .reference-block .original { white-space: pre-line; font-family: var(--serif); font-size: 14px; line-height: 2.05; }
 .reference-block .modern-lines { white-space: pre-line; line-height: 2.05; }
-.metadata { display: grid; gap: 11px; margin: 8px 0 0; padding-top: 20px; border-top: 1px solid var(--line); }
-.metadata > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; font-size: 12px; line-height: 1.7; word-break: keep-all; }
-.metadata dt { color: var(--muted); }
+.metadata { display: grid; gap: 0; margin: 8px 0 0; padding: 20px 0 0; }
+.metadata > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); border-top: 1px solid rgba(117, 114, 140, .45); font-size: 12px; line-height: 1.7; word-break: keep-all; }
+.metadata > div:last-child { border-bottom: 1px solid rgba(117, 114, 140, .45); }
+.metadata dt, .metadata dd { min-width: 0; padding: 10px 12px; }
+.metadata dt { color: var(--ink); background: rgba(117, 114, 140, .08); }
 .metadata dd { margin: 0; white-space: pre-line; }
 .metadata dd small { display: block; color: var(--accent); font-family: var(--serif); font-size: 11px; }
 .scene-image { grid-area: image; position: sticky; top: 102px; align-self: start; margin: 0; }
@@ -91,7 +93,8 @@ h1 { margin: 0; font-size: clamp(54px, 8.5vw, 126px); line-height: .94; font-wei
   .scene-number { font-size: 10px; }
   .scene-action { font-size: 21px; }
   .scene-detail { padding: 28px 10px 48px 14px; row-gap: 26px; margin-bottom: 16px; }
-  .metadata > div { grid-template-columns: 85px minmax(0, 1fr); gap: 8px; }
+  .metadata > div { grid-template-columns: 85px minmax(0, 1fr); }
+  .metadata dt, .metadata dd { padding: 9px 8px; }
   .script-row { grid-template-columns: 58px minmax(0, 1fr); gap: 10px; font-size: 11px; }
   .script-speaker { font-size: 10px; }
 }
