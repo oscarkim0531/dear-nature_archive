@@ -105,8 +105,8 @@ h1 { margin: 0; font-size: clamp(54px, 8.5vw, 126px); line-height: .94; font-wei
 
 /* Archive navigation and reading order */
 .resource-links { margin-top: 22px; display: flex; gap: 10px; flex-wrap: wrap; }
-.resource-links button { display: inline-flex; align-items: center; min-height: 38px; padding: 8px 13px; border: 1px solid var(--ink); color: var(--ink); font-size: 12px; background: var(--paper); font-family: var(--sans); }
-.resource-links button:disabled { cursor: default; opacity: .55; }
+.resource-links a { display: inline-flex; align-items: center; min-height: 38px; padding: 8px 13px; border: 1px solid var(--ink); color: var(--ink); font-size: 12px; background: var(--paper); font-family: var(--sans); text-decoration: none; }
+.resource-links a:hover, .resource-links a:focus-visible { background: var(--ink); color: var(--paper); }
 .act-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
 .act-nav button { display: inline-flex; gap: 10px; align-items: center; padding: 9px 13px; border: 1px solid var(--accent); background: var(--paper); color: var(--ink); font: 500 12px var(--sans); cursor: pointer; }
 .act-nav button span { color: var(--accent); font: 11px var(--mono); }
@@ -134,7 +134,7 @@ h1 { margin: 0; font-size: clamp(54px, 8.5vw, 126px); line-height: .94; font-wei
 /* Final editorial adjustments */
 .count, .act-nav { display: none; }
 .scene-number { font-family: var(--sans); font-size: 11px; letter-spacing: .02em; }
-.scene-title { font-family: var(--serif); font-size: clamp(21px, 2vw, 28px); font-weight: 500; line-height: 1.35; }
+.scene-title { font-family: var(--serif); font-size: clamp(18px, 1.5vw, 22px); font-weight: 500; line-height: 1.4; }
 .scene summary { grid-template-columns: 112px minmax(0,1fr) 30px; min-height: 76px; }
 .act-label { display: block; position: relative; width: max-content; max-width: 100%; cursor: help; }
 .act-label:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
@@ -148,7 +148,7 @@ h1 { margin: 0; font-size: clamp(54px, 8.5vw, 126px); line-height: .94; font-wei
 .scene-script { padding-bottom: 24px; }
 @media (max-width: 600px) {
  .scene summary { grid-template-columns: 62px minmax(0,1fr) 20px; gap: 10px; min-height: 72px; }
- .scene-title { font-size: 19px; }
+ .scene-title { font-size: 17px; }
  .scene-number { font-size: 11px; }
  .act-label { width: 100%; cursor: auto; }
  .act-description { display: block; margin: 12px 0 0; color: var(--ink) !important; font: 400 13px/1.8 var(--sans) !important; word-break: keep-all; }
