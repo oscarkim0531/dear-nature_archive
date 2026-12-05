@@ -102,3 +102,31 @@ h1 { margin: 0; font-size: clamp(54px, 8.5vw, 126px); line-height: .94; font-wei
   html { scroll-behavior: auto; }
   .scene-title, .scene-action, .scene summary { transition: none; }
 }
+
+/* Archive navigation and reading order */
+.resource-links { margin-top: 22px; display: flex; gap: 10px; flex-wrap: wrap; }
+.resource-links button { display: inline-flex; align-items: center; min-height: 38px; padding: 8px 13px; border: 1px solid var(--ink); color: var(--ink); font-size: 12px; background: var(--paper); font-family: var(--sans); }
+.resource-links button:disabled { cursor: default; opacity: .55; }
+.act-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+.act-nav button { display: inline-flex; gap: 10px; align-items: center; padding: 9px 13px; border: 1px solid var(--accent); background: var(--paper); color: var(--ink); font: 500 12px var(--sans); cursor: pointer; }
+.act-nav button span { color: var(--accent); font: 11px var(--mono); }
+.act-nav button.is-active, .act-nav button:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.act-label span { margin-left: 10px; color: var(--ink); font-family: var(--serif); font-size: 16px; }
+.act-label[hidden], .scene[hidden] { display: none; }
+.scene-detail { grid-template-areas: 'script image' 'reference image'; }
+.scene-script { margin-top: 0; }
+.scene-reference { margin-top: 36px; }
+.script-row { font-size: 13px; line-height: 1.9; }
+@media (max-width: 900px) {
+ .scene-detail { grid-template-areas: 'image' 'script' 'reference'; }
+ .scene-reference { margin-top: 0; }
+}
+@media (max-width: 600px) {
+ .act-nav { display: grid; grid-template-columns: repeat(3, 1fr); }
+ .act-nav button { justify-content: space-between; padding: 10px 8px; }
+ .scene-detail { padding-left: 18px; padding-right: 14px; }
+ .script-row { grid-template-columns: 60px minmax(0,1fr); gap: 10px; font-size: 13px; line-height: 1.85; padding: 7px 0; }
+ .script-speaker { font-size: 11px; line-height: 1.65; }
+ .script-stage { font-size: 12px; line-height: 1.85; margin: 14px 0; }
+}
+

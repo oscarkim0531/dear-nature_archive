@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#ffffff" />
     <title>Dear Nature</title>
     <meta name="description" content="자연을 향해 말하는 시조와 이를 극으로 재해석한 장면의 아카이브." />
-    <link rel="stylesheet" href="./style.css?v=20261109c" />
+    <link rel="stylesheet" href="./style.css?v=20261205a" />
   </head>
   <body>
     <main>
@@ -16,10 +16,12 @@
           <p class="count"><span id="scene-count">18</span><small>scenes</small></p>
         </div>
         <p class="project-intro">《Dear Nature》는 자연을 향해 말을 건네는 시조를 모아, 그 안의 관계를 짧은 극으로 각색한 아카이브입니다. 시조마다 달라지는 말의 태도에 주목하고, 자연 청자를 ‘物’이라는 배역으로 옮겨 대사와 행동으로 재해석했습니다.<br />이곳에서는 각 작품의 원문과 정보, 편집 전 대본을 함께 읽을 수 있습니다.</p>
+        <div class="resource-links" aria-label="자료 링크 준비 중"><button type="button" disabled>아카이브 시트</button><button type="button" disabled>인쇄본 PDF</button></div>
       </header>
 
+      <nav class="act-nav" aria-label="발화태도로 장면 찾기"><button type="button" class="is-active" data-act="all" aria-pressed="true">전체 <span>24</span></button><button type="button" data-act="1" aria-pressed="false">경계 <span>04</span></button><button type="button" data-act="2" aria-pressed="false">예찬 <span>04</span></button><button type="button" data-act="3" aria-pressed="false">권유 <span>04</span></button><button type="button" data-act="4" aria-pressed="false">교감 <span>04</span></button><button type="button" data-act="5" aria-pressed="false">의탁 <span>04</span></button><button type="button" data-act="6" aria-pressed="false">탐문 <span>04</span></button></nav>
       <div class="scenes" aria-label="장면 목록">
-        <h2 class="act-label">제1막</h2>
+        <h2 class="act-label">제1막 <span>경계</span></h2>
         <details class="scene" id="scene-01">
           <summary>
             <span class="scene-number">장면</span>
@@ -265,7 +267,7 @@
           </div>
         </details>
 
-        <h2 class="act-label">제2막</h2>
+        <h2 class="act-label">제2막 <span>예찬</span></h2>
         <details class="scene" id="scene-02">
           <summary>
             <span class="scene-number">장면</span>
@@ -506,7 +508,7 @@
           </div>
         </details>
 
-        <h2 class="act-label">제3막</h2>
+        <h2 class="act-label">제3막 <span>권유</span></h2>
         <details class="scene" id="scene-03">
           <summary>
             <span class="scene-number">장면</span>
@@ -740,7 +742,7 @@
           </div>
         </details>
 
-        <h2 class="act-label">제4막</h2>
+        <h2 class="act-label">제4막 <span>교감</span></h2>
         <details class="scene" id="scene-04">
           <summary>
             <span class="scene-number">장면</span>
@@ -976,7 +978,7 @@
           </div>
         </details>
 
-        <h2 class="act-label">제5막</h2>
+        <h2 class="act-label">제5막 <span>의탁</span></h2>
         <details class="scene" id="scene-05">
           <summary>
             <span class="scene-number">장면</span>
@@ -1208,7 +1210,7 @@
           </div>
         </details>
 
-        <h2 class="act-label">제6막</h2>
+        <h2 class="act-label">제6막 <span>탐문</span></h2>
         <details class="scene" id="scene-06">
           <summary>
             <span class="scene-number">장면</span>
@@ -1446,6 +1448,14 @@
         const label = `장면 ${String(index + 1).padStart(2, '0')}`;
         scene.querySelector('.scene-number').textContent = label;
       });
+      const actButtons = document.querySelectorAll('.act-nav button');
+      const actHeadings = [...document.querySelectorAll('.act-label')];
+      actButtons.forEach(button => button.addEventListener('click', () => {
+        const chosen = button.dataset.act;
+        actButtons.forEach(item => { const active = item === button; item.classList.toggle('is-active', active); item.setAttribute('aria-pressed', String(active)); });
+        actHeadings.forEach((heading, index) => { const show = chosen === 'all' || chosen === String(index + 1); heading.hidden = !show; let node = heading.nextElementSibling; while (node && !node.classList.contains('act-label')) { node.hidden = !show; node = node.nextElementSibling; } });
+      }));
     </script>
   </body>
 </html>
+
